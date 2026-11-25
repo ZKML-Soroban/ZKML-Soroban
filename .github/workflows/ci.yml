@@ -264,16 +264,9 @@ jobs:
           --ignore RUSTSEC-2026-0620
       - name: Audit the zkVM guest lockfile
         # RUSTSEC-2025-0055  tracing-subscriber 0.2, as above.
-        # RUSTSEC-2026-0664  ark-crypto-primitives 0.5.0: fixed in 0.5.1, which
-        #                    the workspace lockfile already has. Here it would
-        #                    change the guest's image id and the golden receipt,
-        #                    so it moves with the next release's regeneration.
-        #                    The guest never calls the affected
-        #                    `MultiPath::verify`.
         run: >
           cargo audit --file methods/guest/Cargo.lock
           --ignore RUSTSEC-2025-0055
-          --ignore RUSTSEC-2026-0664
 
   docs:
     name: Docs (Mintlify)
