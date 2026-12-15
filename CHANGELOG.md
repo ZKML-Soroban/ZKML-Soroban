@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.6] - 2026-12-14
+
+Contract interface `VERSION` 11, ONNX models in the CLI, an end-to-end demo
+runner, cycle and WASM budget gates in CI, and remote proving on the Boundless
+market. A verifier deployed from `0.0.5` keeps working but does not get the new
+checks; see Breaking for the interface changes. The reproducible guest's image
+id changes to
+`e0b83423d43131634f4368ed33338f7bdb52dd2c23c1770b437b46d00292b9b5`.
+
 ### Breaking
 - Verifier contract interface `VERSION` 11. `accept_admin` returns
   `Result<(), VerificationError>` and, without a live proposal, the new
@@ -28,11 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   can withdraw one with `cancel_admin_proposal` (event `("cfg_upd", "adm_cncl")`).
   `get_pending_admin` reads the live proposal.
 - The workspace lockfile moves `serde_json` to 1.0.157 (RUSTSEC-2026-0649,
-  RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `ark-crypto-primitives` to 0.5.1
-  (RUSTSEC-2026-0664, Merkle multi-proof forgery in `MultiPath::verify`, which
-  nothing here calls; it arrives through `risc0-groth16`). The zkVM guest's
-  lockfile keeps 0.5.0 until a release regenerates the golden receipt, since
-  the bump changes the guest's image id. The CI audit ignores RUSTSEC-2026-0620
+  RUSTSEC-2026-0650, RUSTSEC-2026-0659), and both lockfiles move
+  `ark-crypto-primitives` to 0.5.1 (RUSTSEC-2026-0664, Merkle multi-proof
+  forgery in `MultiPath::verify`, which nothing here calls; it arrives through
+  `risc0-groth16`). In the zkVM guest this changes the image id, which is part
+  of why it changes in this release. The CI audit ignores RUSTSEC-2026-0620
   (`curve25519-dalek` 4.1, AVX-512 backend on nightly only), which reaches only
   soroban-sdk's native test host and has no 4.x fix.
 
@@ -87,10 +96,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   always `0`. A classifier tree's leaf holds the predicted class (the ONNX
   importer and `tools/sklearn_to_json.py` write it that way), so the KYC risk
   tier now arrives in `class_label` as well as in `output`. The guest compiles
-  this, so the reproducible image id changes to
-  `fcf4b6b101f93c6bb7b6b89e778c494d113e55c0e6a34129de6b30257617f557`, and the
-  golden receipt and RISC Zero parameters in `crates/zkml-verifier/testdata/`
-  are regenerated from it.
+  this, so the reproducible image id changes (to
+  `e0b83423d43131634f4368ed33338f7bdb52dd2c23c1770b437b46d00292b9b5` with the
+  `0.0.6` version), and the golden receipt and RISC Zero parameters in
+  `crates/zkml-verifier/testdata/` are regenerated from it.
 
 ### Fixed
 - Verifier tests that could not fail now test what their names say:
@@ -553,7 +562,8 @@ June 2026 Phase 1 off-chain milestone and was never published.
 - Verifier contract: public input parsing, events, and query methods.
 - Documentation set, CI with fmt/clippy, and contributor tooling.
 
-[Unreleased]: https://github.com/ZKML-Soroban/ZKML-Soroban/compare/v0.0.5...HEAD
+[Unreleased]: https://github.com/ZKML-Soroban/ZKML-Soroban/compare/v0.0.6...HEAD
+[0.0.6]: https://github.com/ZKML-Soroban/ZKML-Soroban/releases/tag/v0.0.6
 [0.0.5]: https://github.com/ZKML-Soroban/ZKML-Soroban/releases/tag/v0.0.5
 [0.0.4]: https://github.com/ZKML-Soroban/ZKML-Soroban/releases/tag/v0.0.4
 [0.0.3]: https://github.com/ZKML-Soroban/ZKML-Soroban/releases/tag/v0.0.3
