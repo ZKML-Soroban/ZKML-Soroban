@@ -31,9 +31,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: crates/zkml-verifier/fuzz
+      # The prebuilt cargo-fuzz is a musl binary and builds for musl by default,
+      # where the address sanitizer is unavailable: name the target.
       - name: Fuzz ${{ matrix.target }} for 5 minutes
         working-directory: crates/zkml-verifier
-        run: cargo +nightly fuzz run ${{ matrix.target }} -- -max_total_time=300 -max_len=4096
+        run: >-
+          cargo +nightly fuzz run --target x86_64-unknown-linux-gnu ${{ matrix.target }}
+          -- -max_total_time=300 -max_len=4096
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
