@@ -133,6 +133,14 @@ the image, so this is only needed for the native CUDA path. Without it the zkVM
 proof succeeds and then compression fails with
 `Missing required risc0-groth16 rzup component`, minutes into the run.
 
+`metal` compiles RISC Zero's Metal kernels at build time. From Xcode 26 the
+Metal compiler is a separate component; without it the build stops with
+`cannot execute tool 'metal' due to missing Metal Toolchain`. Install it once:
+
+```bash
+xcodebuild -downloadComponent MetalToolchain
+```
+
 ### Building the CUDA path
 
 Four things bite in practice, and none of them are obvious from the error

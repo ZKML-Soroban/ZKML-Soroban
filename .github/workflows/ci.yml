@@ -153,6 +153,14 @@ jobs:
         env:
           RISC0_DEV_MODE: "1"
         run: cargo test -p zkml-prover --features groth16
+      - name: Install the Metal toolchain
+        # Xcode 26 ships the Metal compiler as a separate component, and the
+        # macos-26 image does not preinstall it. risc0-sys compiles its Metal
+        # kernels with it whenever the build cache misses.
+        if: runner.os == 'macOS'
+        run: |
+          xcodebuild -downloadComponent MetalToolchain
+          xcrun --sdk macosx metal --version
       - name: Check that the Metal feature compiles on Apple Silicon
         if: runner.os == 'macOS'
         run: cargo check -p zkml-prover --features metal
