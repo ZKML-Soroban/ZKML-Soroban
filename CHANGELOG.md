@@ -27,6 +27,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Admin proposals expire after `ADMIN_PROPOSAL_LEDGERS` (7 days), and the admin
   can withdraw one with `cancel_admin_proposal` (event `("cfg_upd", "adm_cncl")`).
   `get_pending_admin` reads the live proposal.
+- The workspace lockfile moves `serde_json` to 1.0.157 (RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `ark-crypto-primitives` to 0.5.1
+  (RUSTSEC-2026-0664, Merkle multi-proof forgery in `MultiPath::verify`, which
+  nothing here calls; it arrives through `risc0-groth16`). The zkVM guest's
+  lockfile keeps 0.5.0 until a release regenerates the golden receipt, since
+  the bump changes the guest's image id. The CI audit ignores RUSTSEC-2026-0620
+  (`curve25519-dalek` 4.1, AVX-512 backend on nightly only), which reaches only
+  soroban-sdk's native test host and has no 4.x fix.
 
 ### Added
 - `zkml-prover cycles <MODEL> -i <CSV> --opening <FILE>` executes the guest
